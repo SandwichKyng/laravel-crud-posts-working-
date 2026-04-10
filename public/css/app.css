@@ -1,0 +1,13 @@
+body {
+    font-family: Arial;
+    margin: 20px;
+}
+
+.error {
+    color: red;
+}
+
+input, textarea {
+    display: block;
+    margin-bottom: 10px;
+}

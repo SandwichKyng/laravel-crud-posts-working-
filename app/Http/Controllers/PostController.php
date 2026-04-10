@@ -29,58 +29,55 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
-        $data = [
-            'title' => $request->title,
-            'content' => $request->content
-        ];
+      $request->validate([
+          'title' => 'required|min:3',
+          'content' => 'required|min:5',
+      ]);
 
-        Post::create($data);
+      Post::create($request->only(['title', 'content']));
 
-        return redirect('/posts');
+      return redirect()->route('posts.index');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show($id)
+    public function show(Post $post)
     {
-        $post = Post::find($id);
-        return view('posts.show', ['post' => $post]);
+       return view('posts.show', compact('post'));
     }
-    
+
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit($id)
+    public function edit(Post $post)
     {
-        $post = Post::find($id);
-        return view('posts.edit', ['post' => $post]);
+
+        return view('posts.edit', compact('post'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Post $post)
     {
-        $post = Post::find($id);
+      $request->validate([
+          'title' => 'required|min:3',
+          'content' => 'required|min:5',
+      ]);
 
-        $data = [
-            'title' => $request->title,
-            'content' => $request->content
-        ];
+      $post->update($request->only(['title', 'content']));
 
-        $post->update($data);
-
-        return redirect('/posts');
+      return redirect()->route('posts.index');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($id)
+    public function destroy(Post $post)
     {
-        $post = Post::find($id);
         $post->delete();
-        return redirect('/posts');
-    }    
+
+        return redirect()->route('posts.index');
+    }
 }
