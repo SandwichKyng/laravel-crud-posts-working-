@@ -55,5 +55,30 @@ Route::get('/display-car', function () {
 
 
 
+Route::get('/display-cars', function () {
+
+    $cars = [];
+
+    $cars[] = Car::create('Toyota', 'Corolla', 2022, 'Sarkana');
+    $cars[] = Car::create('BMW', '320i', 2021, 'Melna');
+    $cars[] = Car::create('Audi', 'A4', 2023, 'Balta');
+
+
+    $carsArray = array_map(function ($car) {
+        return [
+            'brand' => $car->brand,
+            'model' => $car->model,
+            'year' => $car->year,
+            'color' => $car->color,
+        ];
+    }, $cars);
+
+    return view('cars.index', [
+        'cars' => $carsArray
+    ]);
+});
+
+
+
 
 
