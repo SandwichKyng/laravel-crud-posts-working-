@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ContactController;
+use App\Models\Car;
 
 Route::get('/', function () {
     return view('welcome');
@@ -33,6 +34,18 @@ Route::view('/about', 'about.index')->name('about.index');
 Route::patch('/posts/{post}/status', [PostController::class, 'updateStatus'])->name('posts.updateStatus');
 Route::patch('/contacts/{contact}/status', [ContactController::class, 'updateStatus'])->name('contacts.updateStatus');
 
+Route::get('/display-car', function () {
+
+    $car = Car::create('Ford', 'Mustang', 1969, 'Melna');
+
+    echo "
+        <h1>Auto info</h1>
+        <p>Marka: {$car->brand}</p>
+        <p>Modelis: {$car->model}</p>
+        <p>Gads: {$car->year}</p>
+        <p>Krāsa: {$car->color}</p>
+    ";
+});
 
 
 
