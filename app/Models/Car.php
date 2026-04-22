@@ -20,5 +20,6 @@ class Car
     public static function create($brand, $model, $year, $color): self
     {
         return new self($brand, $model, $year, $color);
+        
     }
 }

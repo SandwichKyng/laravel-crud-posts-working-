@@ -36,15 +36,21 @@ Route::patch('/contacts/{contact}/status', [ContactController::class, 'updateSta
 
 Route::get('/display-car', function () {
 
-    $car = Car::create('Ford', 'Mustang', 1969, 'Melna');
+    $car = Car::create(
+        'Ford',
+        'Mustang',
+        1969,
+        'Melna'
+    );
 
-    echo "
-        <h1>Auto info</h1>
-        <p>Marka: {$car->brand}</p>
-        <p>Modelis: {$car->model}</p>
-        <p>Gads: {$car->year}</p>
-        <p>Krāsa: {$car->color}</p>
-    ";
+    return view('cars.show', [
+        'car' => [
+            'brand' => $car->brand,
+            'model' => $car->model,
+            'year' => $car->year,
+            'color' => $car->color,
+        ]
+    ]);
 });
 
 
