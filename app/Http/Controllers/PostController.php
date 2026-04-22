@@ -10,9 +10,18 @@ class PostController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $posts = Post::all();
+
+        $limit = $request->query('limit');
+
+
+        if ($limit && is_numeric($limit)) {
+            $posts = Post::limit($limit)->get();
+        } else {
+            $posts = Post::all();
+        }
+
         return view('posts.index', ['posts' => $posts]);
     }
 
@@ -52,7 +61,6 @@ class PostController extends Controller
      */
     public function edit(Post $post)
     {
-
         return view('posts.edit', compact('post'));
     }
 
@@ -79,5 +87,17 @@ class PostController extends Controller
         $post->delete();
 
         return redirect()->route('posts.index');
+    }
+
+    public function updateStatus(Request $request, Post $post)
+    {
+     $request->validate([
+         'status' => 'required|string|max:255',
+    ]);
+
+     $post->status = $request->status;
+     $post->save();
+
+     return redirect()->route('posts.show', $post->id);
     }
 }

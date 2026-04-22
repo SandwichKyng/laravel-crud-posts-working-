@@ -2,9 +2,20 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\ContactController;
 
 Route::get('/', function () {
     return view('welcome');
+});
+
+Route::get('/colors', function () {
+    $colorsArray = ['red', 'blue', 'green', 'yellow'];
+
+    if (view()->exists('colors')) {
+        return view('colors', ['colors' => $colorsArray]);
+    }
+
+    return "Fails resources/views/colors.blade.php netika atrasts!";
 });
 
 Route::get('posts', [PostController::class, 'index'])->name('posts.index');
@@ -14,3 +25,16 @@ Route::get('posts/{post}', [PostController::class, 'show'])->name('posts.show');
 Route::get('posts/{post}/edit', [PostController::class, 'edit'])->name('posts.edit');
 Route::put('posts/{post}', [PostController::class, 'update'])->name('posts.update');
 Route::delete('posts/{post}', [PostController::class, 'destroy'])->name('posts.destroy');
+Route::get('/contacts', [ContactController::class, 'index'])->name('contacts.index');
+Route::get('/contacts/{contact}', [ContactController::class, 'show'])->name('contacts.show');
+Route::get('/contacts/create', [ContactController::class, 'create'])->name('contacts.create');
+Route::post('/contacts', [ContactController::class, 'store'])->name('contacts.store');
+Route::view('/about', 'about.index')->name('about.index');
+Route::patch('/posts/{post}/status', [PostController::class, 'updateStatus'])->name('posts.updateStatus');
+Route::patch('/contacts/{contact}/status', [ContactController::class, 'updateStatus'])->name('contacts.updateStatus');
+
+
+
+
+
+
